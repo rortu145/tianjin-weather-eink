@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天津天气 · 水墨屏纯文字版</title>
+<style>
+  body { margin:0; padding:18px; background:#fff; color:#000; font-family:sans-serif; font-size:18px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 10px; }
+  h2 { font-size:20px; margin:24px 0 8px; border-bottom:1px solid #000; padding-bottom:4px; }
+  p,li { margin:6px 0; }
+  ul { padding-left:22px; }
+  a { color:#000; text-decoration:underline; }
+  .note { border:1px solid #000; padding:10px 12px; margin:14px 0; }
+  table { border-collapse:collapse; width:100%; }
+  th,td { border:1px solid #000; padding:8px; text-align:left; }
+  .small { font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>天津天气 · 水墨屏纯文字版</h1>
+
+  <div class="note">
+    本页只使用基础 HTML 和内嵌 CSS：没有脚本、图片、动画、iframe、外部字体或外部样式表。旧水墨屏浏览器打开后，直接点天气链接即可查看实时文字数据。
+  </div>
+
+  <h2>页面生成时的天气快照</h2>
+  <table>
+    <tr><th>项目</th><th>数值</th></tr>
+    <tr><td>观测时间</td><td>2026-12-26T00:45（北京时间）</td></tr>
+    <tr><td>天气</td><td>晴</td></tr>
+    <tr><td>气温</td><td>-9.5 °C</td></tr>
+    <tr><td>体感温度</td><td>-15.2 °C</td></tr>
+    <tr><td>相对湿度</td><td>25 %</td></tr>
+    <tr><td>风速</td><td>11.5 km/h</td></tr>
+    <tr><td>风向</td><td>333°，西北偏北</td></tr>
+  </table>
+
+  <h2>查看实时天气</h2>
+  <ul>
+    <li><a href="https://api.open-meteo.com/v1/forecast?latitude=39.12&amp;longitude=117.20&amp;current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&amp;timezone=Asia/Shanghai">Open-Meteo 天津实时天气接口（纯文字 JSON，免登录、免密钥）</a></li>
+    <li><a href="https://www.weather.com.cn/weather/101030100.shtml">中国天气网 · 天津</a></li>
+    <li><a href="https://www.tianqi.com/tianjin/">天气网 · 天津</a></li>
+  </ul>
+
+  <h2>使用提示</h2>
+  <ul>
+    <li>旧水墨屏浏览器一般不能在页面内自动解析天气数据；点上面的接口链接，浏览器会直接显示纯文字天气结果。</li>
+    <li>接口数据通常有几分钟延迟；返回原页面后再点链接，即可获取最新数据。</li>
+    <li>如果某个天气网站打开慢或出现广告、脚本，优先使用 Open-Meteo 纯文字接口。</li>
+  </ul>
+
+  <p class="small">除天气接口和天气网站链接外，页面本身不加载任何外部资源。</p>
+</main>
+</body>
+</html>
