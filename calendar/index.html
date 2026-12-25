@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=8">
+<title>月历 · 黑白 4:3 版</title>
+<style type="text/css">
+  html, body { height:100%; }
+  body { margin:0; padding:0; background:#ffffff; color:#000000; font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:1.4; }
+  .stage { width:100%; height:100%; }
+  .panel { width:100%; height:75%; background:#ffffff; }
+  .top { padding:10px 12px; }
+  .title { margin:8px 0; font-size:22px; font-weight:bold; }
+  button { font-size:18px; margin:4px 6px 4px 0; padding:8px 12px; background:#ffffff; color:#000000; border:1px solid #000000; }
+  table { width:100%; height:100%; table-layout:fixed; border-collapse:collapse; background:#ffffff; }
+  th, td { border:1px solid #000000; text-align:center; vertical-align:middle; background:#ffffff; font-weight:normal; }
+  th { font-weight:bold; }
+  td.today { background:#000000; color:#ffffff; font-weight:bold; }
+  .note { margin-top:8px; font-size:15px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="panel">
+    <div class="top">
+      <button type="button" onclick="prevMonth()">上个月</button>
+      <button type="button" onclick="nextMonth()">下个月</button>
+      <div class="title" id="title"></div>
+    </div>
+    <table id="board" cellpadding="0" cellspacing="0"></table>
+    <div class="note">黑白标准月历，星期从星期日开头；黑色格子是今天。日期由本机浏览器计算，离线可翻看。</div>
+  </div>
+</div>
+<noscript>本月历需要开启 JavaScript 才能翻月显示。</noscript>
+
+<script type="text/javascript">
+var today = new Date();
+var curY = today.getFullYear();
+var curM = today.getMonth();
+var curD = today.getDate();
+var showY = curY;
+var showM = curM;
+
+var weekNames = ["日", "一", "二", "三", "四", "五", "六"];
+
+function setText(el, text) {
+  while (el.hasChildNodes()) el.removeChild(el.firstChild);
+  el.appendChild(document.createTextNode("" + text));
+}
+
+function prevMonth() {
+  showM = showM - 1;
+  if (showM < 0) { showM = 11; showY = showY - 1; }
+  render();
+}
+
+function nextMonth() {
+  showM = showM + 1;
+  if (showM > 11) { showM = 0; showY = showY + 1; }
+  render();
+}
+
+function render() {
+  var board = document.getElementById("board");
+  var title = document.getElementById("title");
+  var r, c, row, cell, day, firstDay, totalDays, offset, cellIndex;
+  var todayMatch;
+
+  setText(title, showY + "年 " + (showM + 1) + "月");
+
+  while (board.rows.length > 0) board.deleteRow(0);
+
+  row = board.insertRow(0);
+  for (c = 0; c < 7; c++) {
+    cell = row.insertCell(c);
+    cell.appendChild(document.createTextNode(weekNames[c]));
+    cell.className = "head";
+  }
+
+  firstDay = new Date(showY, showM, 1).getDay();
+  totalDays = new Date(showY, showM + 1, 0).getDate();
+  offset = firstDay;
+
+  for (r = 0; r < 6; r++) {
+    row = board.insertRow(r + 1);
+    for (c = 0; c < 7; c++) {
+      cellIndex = r * 7 + c;
+      cell = row.insertCell(c);
+      if (cellIndex < offset || cellIndex >= offset + totalDays) {
+        cell.appendChild(document.createTextNode(" "));
+      } else {
+        day = cellIndex - offset + 1;
+        todayMatch = (showY == curY && showM == curM && day == curD);
+        cell.appendChild(document.createTextNode(day));
+        if (todayMatch) cell.className = "today";
+      }
+    }
+  }
+}
+
+render();
+</script>
+</body>
+</html>
