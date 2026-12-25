@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=8">
+<title>黑白简易计算器 · 4:3</title>
+<style type="text/css">
+  html, body { height:100%; }
+  body { margin:0; padding:0; background:#ffffff; color:#000000; font-family:Arial, Helvetica, sans-serif; font-size:20px; line-height:1.4; }
+  .panel { width:100%; height:75%; padding:12px; }
+  .display { border:1px solid #000000; background:#ffffff; padding:12px; margin-bottom:12px; text-align:right; vertical-align:middle; font-size:26px; font-weight:bold; }
+  table { width:100%; height:65%; border-collapse:collapse; background:#ffffff; }
+  td { width:25%; height:20%; border:1px solid #000000; text-align:center; vertical-align:middle; background:#ffffff; color:#000000; font-weight:normal; }
+  td.op { font-weight:bold; }
+  td.equals { font-weight:bold; }
+  .note { margin-top:8px; font-size:15px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="display" id="display">0</div>
+  <table id="keys" cellpadding="0" cellspacing="0">
+    <tr>
+      <td onclick="clearAll()">C</td>
+      <td onclick="toggleSign()">±</td>
+      <td onclick="percent()">%</td>
+      <td class="op" onclick="chooseOperator('/')">÷</td>
+    </tr>
+    <tr>
+      <td onclick="inputDigit('7')">7</td>
+      <td onclick="inputDigit('8')">8</td>
+      <td onclick="inputDigit('9')">9</td>
+      <td class="op" onclick="chooseOperator('-')">−</td>
+    </tr>
+    <tr>
+      <td onclick="inputDigit('4')">4</td>
+      <td onclick="inputDigit('5')">5</td>
+      <td onclick="inputDigit('6')">6</td>
+      <td class="op" onclick="chooseOperator('*')">×</td>
+    </tr>
+    <tr>
+      <td onclick="inputDigit('1')">1</td>
+      <td onclick="inputDigit('2')">2</td>
+      <td onclick="inputDigit('3')">3</td>
+      <td class="op" onclick="chooseOperator('+')">+</td>
+    </tr>
+    <tr>
+      <td onclick="inputDigit('0')">0</td>
+      <td onclick="inputDot()">.</td>
+      <td class="equals" onclick="equals()">=</td>
+      <td>&nbsp;</td>
+    </tr>
+  </table>
+  <div class="note">黑白简易计算器；点击按钮计算，结果在本机浏览器内生成，离线可用。</div>
+</div>
+<noscript>本计算器需要开启 JavaScript 才能运行。</noscript>
+
+<script type="text/javascript">
+var entry = "0";
+var prev = null;
+var op = null;
+var justEquals = false;
+
+function setText(el, text) {
+  while (el.hasChildNodes()) el.removeChild(el.firstChild);
+  el.appendChild(document.createTextNode("" + text));
+}
+
+function showDisplay() {
+  setText(document.getElementById("display"), entry);
+}
+
+function roundNumber(n) {
+  return Math.round(n * 1000000000000) / 1000000000000;
+}
+
+function resetState() {
+  entry = "0";
+  prev = null;
+  op = null;
+  justEquals = false;
+}
+
+function clearAll() {
+  resetState();
+  showDisplay();
+}
+
+function inputDigit(d) {
+  var current;
+  if (justEquals) resetState();
+  current = entry;
+  if (current == "0") { entry = d; } else { entry = current + d; }
+  showDisplay();
+}
+
+function inputDot() {
+  if (justEquals) resetState();
+  if (entry.indexOf(".") < 0) entry = entry + ".";
+  showDisplay();
+}
+
+function toggleSign() {
+  if (entry == "0") return;
+  if (entry.charAt(0) == "-") { entry = entry.substring(1); } else { entry = "-" + entry; }
+  showDisplay();
+}
+
+function percent() {
+  var value = parseFloat(entry) / 100;
+  entry = "" + roundNumber(value);
+  justEquals = true;
+  showDisplay();
+}
+
+function chooseOperator(nextOp) {
+  var cur;
+  if (op != null && !justEquals) { computeResult(); }
+  cur = parseFloat(entry);
+  if (isNaN(cur)) cur = 0;
+  prev = cur;
+  op = nextOp;
+  entry = "0";
+  justEquals = false;
+}
+
+function computeResult() {
+  var cur, result;
+  if (prev == null || op == null) return;
+  cur = parseFloat(entry);
+  if (isNaN(cur)) cur = 0;
+
+  if (op == "+") result = prev + cur;
+  else if (op == "-") result = prev - cur;
+  else if (op == "*") result = prev * cur;
+  else if (op == "/") {
+    if (cur == 0) { entry = "错误"; showDisplay(); prev = null; op = null; justEquals = true; return; }
+    result = prev / cur;
+  } else { result = cur; }
+
+  result = roundNumber(result);
+  entry = "" + result;
+  prev = result;
+  op = null;
+  justEquals = true;
+  showDisplay();
+}
+
+function equals() {
+  computeResult();
+}
+
+clearAll();
+</script>
+</body>
+</html>
