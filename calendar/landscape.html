@@ -1,0 +1,275 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=8">
+<title>日历 · 横屏</title>
+<style type="text/css">
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#ffffff;color:#000000;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Heiti SC",Arial,sans-serif;font-size:15px;}
+  a{color:#000000;text-decoration:none;}
+  table{border-collapse:collapse;border-spacing:0;}
+  td,th,div{margin:0;padding:0;}
+
+  #frame{table-layout:fixed;}
+  #main{vertical-align:top;}
+  #side{vertical-align:top;border-left:2px solid #000000;overflow:hidden;}
+
+  /* 顶部标题 */
+  #head{border-bottom:2px solid #000000;}
+  #head table{width:100%;}
+  #head td{vertical-align:bottom;padding:0.45em 0.85em 0 0.85em;}
+  #ym{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:2em;
+      letter-spacing:1px;line-height:1.1;white-space:nowrap;}
+  #en{font-family:Georgia,"Times New Roman",serif;font-size:0.68em;letter-spacing:0.3em;
+      line-height:1.5;padding:0.1em 0 0.5em 1.2em;white-space:nowrap;}
+  #nav{text-align:right;white-space:nowrap;font-size:0.75em;letter-spacing:0.5px;
+       vertical-align:bottom;padding-bottom:0.35em;}
+  #nav a{border:1px solid #000000;padding:0.18em 0.5em;margin-left:0.45em;}
+
+  /* 日历网格 */
+  #grid{width:100%;table-layout:fixed;}
+  #grid td.wk{border:1px solid #000000;text-align:center;vertical-align:middle;
+              font-weight:bold;letter-spacing:3px;font-size:0.88em;}
+  #grid td.d{border:1px solid #000000;vertical-align:top;text-align:left;padding:0.28em 0.5em;}
+  #grid td.d.today{background:#000000;color:#ffffff;}
+  .n{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:1.6em;line-height:1.1;}
+  .lb{display:block;font-family:Arial,sans-serif;font-size:0.6em;letter-spacing:3px;margin-top:0.15em;}
+
+  /* 右侧信息栏 */
+  #todayBox{background:#000000;color:#ffffff;padding-left:1.1em;padding-right:1.1em;overflow:hidden;}
+  #tLabel{letter-spacing:0.4em;line-height:1.2;}
+  #tNum{font-family:Georgia,"Times New Roman",serif;font-weight:bold;line-height:1;margin:0.04em 0;}
+  #tDow{letter-spacing:0.25em;line-height:1.2;}
+  .row{padding-left:1.1em;padding-right:1.1em;border-bottom:1px solid #000000;overflow:hidden;}
+  .k{display:block;font-size:0.68em;letter-spacing:0.2em;line-height:1.4;}
+  .v{display:block;font-size:0.98em;font-weight:bold;line-height:1.45;}
+  #footBar{background:#000000;color:#ffffff;text-align:center;overflow:hidden;}
+  #yNum{font-family:Georgia,"Times New Roman",serif;font-weight:bold;letter-spacing:0.14em;line-height:1.15;}
+  #ySub{font-family:Arial,sans-serif;letter-spacing:0.3em;font-size:0.62em;line-height:1.3;}
+</style>
+</head>
+<body>
+
+<table id="frame" cellpadding="0" cellspacing="0">
+<colgroup><col width="63%"><col width="37%"></colgroup>
+<tr>
+  <td id="main">
+
+    <div id="head">
+      <table cellpadding="0" cellspacing="0">
+      <tr>
+        <td id="ym">2026年12月</td>
+        <td id="nav"><a href="#" id="prevLink">&lt; 上月</a><a href="#" id="nextLink">下月 &gt;</a></td>
+      </tr>
+      </table>
+      <div id="en">DECEMBER&nbsp;&nbsp;2026</div>
+    </div>
+
+    <table id="grid" cellpadding="0" cellspacing="0">
+      <tr id="wkRow">
+        <td class="wk">一</td><td class="wk">二</td><td class="wk">三</td>
+        <td class="wk">四</td><td class="wk">五</td><td class="wk">六</td><td class="wk">日</td>
+      </tr>
+    </table>
+
+  </td>
+  <td id="side">
+    <div id="todayBox">
+      <div id="tLabel">今&nbsp;天</div>
+      <div id="tNum">27</div>
+      <div id="tDow">星期日</div>
+    </div>
+    <div id="row1" class="row"><span class="k">当前月份</span><span class="v" id="sMonth">2026年12月</span></div>
+    <div id="row2" class="row"><span class="k">本月天数</span><span class="v" id="sDays">31 天</span></div>
+    <div id="row3" class="row"><span class="k">本周</span><span class="v" id="sWeek">第 52 周</span></div>
+    <div id="row4" class="row"><span class="k">今年第几天</span><span class="v" id="sDoy">361 / 365</span></div>
+    <div id="row5" class="row"><span class="k">距离元旦</span><span class="v" id="sNY">还有 5 天</span></div>
+    <div id="footBar">
+      <div id="yNum">2026</div>
+      <div id="ySub">第四季度</div>
+    </div>
+  </td>
+</tr>
+</table>
+
+<script type="text/javascript">
+/* 全部 ES3 写法 + div/table 布局，兼容 2010 年前后浏览器与水墨屏设备 */
+var MONTH_EN = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY",
+                "AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+var DOW_CN = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+
+var TODAY = new Date();
+var tY = TODAY.getFullYear(), tM = TODAY.getMonth(), tD = TODAY.getDate();
+
+var viewY = tY, viewM = tM, rowCount = 5;
+
+function $(id){ return document.getElementById(id); }
+function daysInMonth(y,m){ return new Date(y, m+1, 0).getDate(); }
+
+function isoWeek(y,m,d){
+  var date = new Date(y,m,d);
+  var day = (date.getDay() + 6) % 7;
+  date.setDate(date.getDate() - day + 3);
+  var first = new Date(date.getFullYear(), 0, 4);
+  var fday = (first.getDay() + 6) % 7;
+  first.setDate(first.getDate() - fday + 3);
+  return 1 + Math.round((date.getTime() - first.getTime()) / 604800000);
+}
+
+function dayOfYear(y,m,d){
+  return Math.round((new Date(y,m,d).getTime() - new Date(y,0,1).getTime()) / 86400000) + 1;
+}
+
+function buildGrid(){
+  var tbl = $("grid");
+  while (tbl.rows.length > 1) { tbl.deleteRow(1); }
+
+  var lead  = (new Date(viewY, viewM, 1).getDay() + 6) % 7;
+  var total = daysInMonth(viewY, viewM);
+  rowCount  = Math.ceil((lead + total) / 7);
+
+  var idx = 0, r, c, n;
+  for (r = 0; r < rowCount; r++) {
+    var tr = tbl.insertRow(r + 1);
+    for (c = 0; c < 7; c++) {
+      var td = tr.insertCell(c);
+      td.className = "d";
+      n = idx - lead + 1;
+      if (n >= 1 && n <= total) {
+        if (viewY == tY && viewM == tM && n == tD) {
+          td.className = "d today";
+          td.innerHTML = '<span class="n">' + n + '</span><span class="lb">今天</span>';
+        } else {
+          td.innerHTML = '<span class="n">' + n + '</span>';
+        }
+      } else {
+        td.innerHTML = '&nbsp;';
+      }
+      idx++;
+    }
+  }
+}
+
+function updateTexts(){
+  $("ym").innerHTML = viewY + "年" + (viewM + 1) + "月";
+  $("en").innerHTML = MONTH_EN[viewM] + "&nbsp;&nbsp;" + viewY;
+
+  $("tNum").innerHTML = tD;
+  $("tDow").innerHTML = DOW_CN[TODAY.getDay()];
+
+  $("sMonth").innerHTML = viewY + "年" + (viewM + 1) + "月";
+  $("sDays").innerHTML  = daysInMonth(viewY, viewM) + " 天";
+  $("sWeek").innerHTML  = "第 " + isoWeek(tY, tM, tD) + " 周";
+  $("sDoy").innerHTML   = dayOfYear(tY, tM, tD) + " / " + dayOfYear(tY, 11, 31);
+  $("sNY").innerHTML    = Math.round((new Date(tY+1,0,1).getTime() - new Date(tY,tM,tD).getTime()) / 86400000) + " 天";
+
+  $("yNum").innerHTML = viewY;
+  $("ySub").innerHTML = "第四季度";
+}
+
+function shift(delta){
+  viewM += delta;
+  if (viewM < 0)  { viewM = 11; viewY--; }
+  if (viewM > 11) { viewM = 0;  viewY++; }
+  buildGrid(); updateTexts(); fit();
+  return false;
+}
+
+/* 按窗口尺寸等比缩放，网格铺满高度，侧栏逐块分配高度 */
+function fit(){
+  var H, W, de = document.documentElement;
+  if (window.innerHeight) { H = window.innerHeight; W = window.innerWidth; }
+  else { H = de.clientHeight; W = de.clientWidth; }
+  if (!H || !W) { return; }
+
+  var S = Math.min(W / 800, H / 600);
+  if (!(S > 0)) { S = 1; }
+  var emPx = Math.round(15 * S);
+  document.body.style.fontSize = emPx + "px";
+
+  $("frame").style.width  = W + "px";
+  $("frame").style.height = H + "px";
+
+  var headH = $("head").offsetHeight;
+  var gridH = H - headH;
+  $("grid").style.height = gridH + "px";
+
+  var wkH = Math.round(31 * S);
+  $("wkRow").style.height = wkH + "px";
+
+  var rows = $("grid").rows, i, j;
+  var cellH = Math.floor((gridH - wkH) / rowCount);
+  var numPx = Math.round(cellH * 0.30);
+  if (numPx < 16) { numPx = 16; }
+  if (numPx > 64) { numPx = 64; }
+  var lbPx = Math.round(cellH * 0.105);
+  if (lbPx < 8) { lbPx = 8; }
+  var cpad = Math.round(cellH * 0.065);
+  if (cpad < 3) { cpad = 3; }
+
+  for (i = 1; i < rows.length; i++) {
+    var h = (i == rows.length - 1) ? (gridH - wkH - cellH * (rowCount - 1)) : cellH;
+    rows[i].style.height = h + "px";
+    for (j = 0; j < rows[i].cells.length; j++) {
+      var td = rows[i].cells[j];
+      td.style.height       = h + "px";
+      td.style.paddingTop   = cpad + "px";
+      td.style.paddingLeft  = cpad + "px";
+      td.style.paddingRight = cpad + "px";
+      var sp = td.getElementsByTagName("span");
+      if (sp.length > 0) { sp[0].style.fontSize = numPx + "px"; }
+      if (sp.length > 1) {
+        sp[1].style.fontSize = lbPx + "px";
+        sp[1].style.marginTop = Math.round(cellH * 0.05) + "px";
+      }
+    }
+  }
+
+  /* 今日黑块：高度与网格表头对齐，字号随高度变 */
+  var todayH = headH + wkH;
+  var tb = $("todayBox");
+  var tbPad = Math.round(todayH * 0.09);
+  tb.style.paddingTop = tbPad + "px";
+  tb.style.height     = Math.max(0, todayH - tbPad) + "px";
+  $("tLabel").style.fontSize = Math.round(todayH * 0.095) + "px";
+  $("tNum").style.fontSize   = Math.round(todayH * 0.40) + "px";
+  $("tDow").style.fontSize   = Math.round(todayH * 0.125) + "px";
+
+  /* 五行信息均分剩余高度，底部黑条收边 */
+  var rest  = H - todayH;
+  var barH  = Math.round(46 * S);
+  var lineH = Math.floor((rest - barH) / 5);
+  var textH = Math.round(2.35 * emPx);
+  var padT  = Math.max(2, Math.floor((lineH - textH) / 2));
+
+  for (i = 1; i <= 5; i++) {
+    var row = $("row" + i);
+    row.style.paddingTop = padT + "px";
+    row.style.height     = Math.max(0, lineH - 1 - padT) + "px";
+  }
+
+  var footH = rest - lineH * 5;
+  var foot  = $("footBar");
+  var footT = Math.round(footH * 0.11);
+  $("yNum").style.fontSize = Math.round(footH * 0.42) + "px";
+  $("ySub").style.fontSize = Math.round(footH * 0.25) + "px";
+  foot.style.paddingTop = footT + "px";
+  foot.style.height     = Math.max(0, footH - footT) + "px";
+}
+
+function boot(){
+  buildGrid();
+  updateTexts();
+  fit();
+  $("prevLink").onclick = function(){ return shift(-1); };
+  $("nextLink").onclick = function(){ return shift(1); };
+  window.onresize = fit;
+}
+
+if (window.attachEvent) { window.attachEvent("onload", boot); }
+else { window.onload = boot; }
+</script>
+
+</body>
+</html>
